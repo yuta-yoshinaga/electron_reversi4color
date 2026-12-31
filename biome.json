@@ -4,6 +4,7 @@
   "files": {
     "includes": [
       "docs/js/*.js",
+      "docs/local/*.js",
       "docs/main.js",
       "gulpfile.js",
       "win-build.js",

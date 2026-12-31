@@ -5,7 +5,7 @@
   "scripts": {
     "test": "node --test 'test/**/*.test.js'",
     "lint": "biome lint --error-on-warnings",
-    "coverage": "node --test --experimental-test-coverage --test-coverage-include='docs/js/*.js' --test-coverage-exclude='docs/js/*.min.js' --test-coverage-lines=80 --test-coverage-branches=80 'test/**/*.test.js'",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='docs/js/*.js' --test-coverage-include='docs/local/*.js' --test-coverage-exclude='docs/js/*.min.js' --test-coverage-lines=80 --test-coverage-branches=80 'test/**/*.test.js'",
     "start": "electron docs"
   },
   "devDependencies": {

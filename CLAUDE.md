@@ -32,11 +32,13 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 - `ReversiPlay` runs the game, CPU turns, and UI-facing game state.
 - `func.js` connects the game to page controls and rendering.
 
+`docs/local/engine.js` answers the commands of the shared page of reversigo without a server, as one file that is written by hand. The page does not load it yet.
+
 `mPlayer` must be 1 through 4; 0 makes `ReversiPlay.reset()` never return.
 
 ## Testing
 
-`test/golden.test.js` plays fixed-random games through both `.js` and `.min.js` to completion, compares recorded values, and checks legal moves against an independently written rules implementation. `test/golden-hard.test.js` keeps the hard setting in a separate file because one game takes seconds and `node --test` runs files concurrently. `test/result.test.js` checks the message for a win, a loss and a tie, and that an opening which leaves the person without a legal move is drawn again. `test/page.test.js` checks page rendering, moves, color conversion, and settings with both minified and source scripts. `test/main.test.js` checks the Electron window lifecycle using a fake Electron module. `test/support/page.js` loads `docs/index.html` in jsdom with deterministic randomness and local resources only. Change recorded values only for an intentional behavior change and explain why in the commit.
+`test/golden.test.js` plays fixed-random games through both `.js` and `.min.js` to completion, compares recorded values, and checks legal moves against an independently written rules implementation. `test/golden-hard.test.js` keeps the hard setting in a separate file because one game takes seconds and `node --test` runs files concurrently. `test/result.test.js` checks the message for a win, a loss and a tie, and that an opening which leaves the person without a legal move is drawn again. `test/engine.test.js` plays with `docs/local/engine.js` through its commands and compares every reply with rules written separately. `test/page.test.js` checks page rendering, moves, color conversion, and settings with both minified and source scripts. `test/main.test.js` checks the Electron window lifecycle using a fake Electron module. `test/support/page.js` loads `docs/index.html` in jsdom with deterministic randomness and local resources only. Change recorded values only for an intentional behavior change and explain why in the commit.
 
 ## Git workflow
 
