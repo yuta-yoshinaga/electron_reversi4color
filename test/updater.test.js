@@ -135,6 +135,7 @@ test('Windows: the update is downloaded, checked and started, then the app ends'
   assert.deepEqual(log.urls, [API, `${PAGE}download/2.4.0/Reversi4Color-Setup-2.4.0.exe`]);
   assert.deepEqual(log.dialogs[0].buttons, ['更新する', 'あとで']);
   assert.equal(log.dialogs[0].cancelId, 1);
+  assert.equal(log.dialogs[0].defaultId, 1, 'Enter also places stones, so it must not accept an update');
   assert.equal(log.started.length, 1);
   const [{ command, args, options, content }] = log.started;
   assert.deepEqual(content, installer);

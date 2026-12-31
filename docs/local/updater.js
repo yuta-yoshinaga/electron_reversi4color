@@ -115,7 +115,7 @@ function createUpdater({ app, dialog, shell, fetch, spawn, getWindow, platform, 
     const result = await show({
       type: 'info', message: `新しい版 ${tag} があります。(今の版は ${app.getVersion()})`,
       ...(asset ? { detail: 'ダウンロードして入れ替え、アプリを開き直します。対局は続きから遊べます。' } : {}),
-      buttons, defaultId: 0, cancelId: 1, noLink: true,
+      buttons, defaultId: 1, cancelId: 1, noLink: true, // Enter also places stones, so it must not accept.
     });
     if (result.response !== 0) return;
     if (asset) await download(asset, tag);

@@ -27,7 +27,7 @@ Files of this repository live in `docs/local/`, so that a sync keeps them:
 
 - `engine.js` answers the commands of the page in the browser, without a server: rules, CPU players, undo, results, and the stored game. It is one file that is written by hand; there is no build step. It also takes over the settings of the page before the shared one (`appSetting2`).
 - `icon-sm.png` and `icon.ico` are the icons of the window and of the Windows app.
-- `updater.js` runs only in packaged apps. Its `/UPDATE=1` installer argument and `Reversi4Color-Setup-<version>.exe` asset name with its SHA-256 digest must stay in sync with `.iss`. Released versions depend on these names and arguments, so changing them can prevent older apps from updating.
+- `updater.js` runs only in packaged apps. Its `/UPDATE=1` installer argument and `Reversi4Color-Setup-<version>.exe` asset name with its SHA-256 digest must stay in sync with `.iss`, and release tags must stay plain `x.y.z`. Released versions depend on these names and arguments, so changing them can prevent older apps from updating.
 
 All pages of yuta-yoshinaga.github.io share one `localStorage`. Do not change the name `electron4color` in its keys, or players lose their game, settings and record.
 
