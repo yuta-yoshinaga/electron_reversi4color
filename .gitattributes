@@ -1,2 +1,3 @@
 .agents/** linguist-vendored
 .claude/** linguist-vendored
+docs/** -text

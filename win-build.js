@@ -6,7 +6,7 @@ const options = {
     name: appPackage.name,
     dir: path.join(__dirname, "docs"),
     out: __dirname,
-    icon: path.join(__dirname, "docs/images/favicon.ico"),
+    icon: path.join(__dirname, "docs/local/icon.ico"),
     platform: "win32",
     arch: "x64",
     electronVersion: toolsPackage.devDependencies.electron,

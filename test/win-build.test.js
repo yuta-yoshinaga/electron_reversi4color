@@ -12,7 +12,7 @@ test("exports the Windows packaging options", () => {
         name: "Reversi4Color",
         dir: path.join(root, "docs"),
         out: root,
-        icon: path.join(root, "docs/images/favicon.ico"),
+        icon: path.join(root, "docs/local/icon.ico"),
         platform: "win32",
         arch: "x64",
         electronVersion: toolsPackage.devDependencies.electron,
