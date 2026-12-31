@@ -1,4 +1,3 @@
-'use strict';
 // Runs the scripts of docs/js in a separate context, without a browser and without waiting.
 // They are plain browser scripts that share globals, so `require` cannot load them.
 const fs = require('node:fs');
