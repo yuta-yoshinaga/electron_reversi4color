@@ -21,7 +21,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 
 ## Architecture
 
-`docs/index.html` loads `ReversiPoint.min.js`, `ReversiHistory.min.js`, `ReversiAnz.min.js`, `Reversi.min.js`, `ReversiSetting.min.js`, `ReversiPlay.min.js`, and `func.min.js`, in that order. The `.js` files are source files and are not loaded by the page. Change the `.js` and `.min.js` together; there is no minify script. Their headers name original `.ts` files, but no `.ts` files exist here, so edit the `.js` files directly. Tests cannot detect drift in `func.min.js`.
+`docs/index.html` loads `ReversiPoint.min.js`, `ReversiHistory.min.js`, `ReversiAnz.min.js`, `Reversi.min.js`, `ReversiSetting.min.js`, `ReversiPlay.min.js`, and `func.min.js`, in that order. The `.js` files are source files and are not loaded by the page. Change the `.js` and `.min.js` together; there is no minify script. Their headers name original `.ts` files, but no `.ts` files exist here, so edit the `.js` files directly. `test/page.test.js` loads both script forms and checks their page behavior.
 
 - `ReversiPoint` stores a board coordinate.
 - `ReversiHistory` records one move: a color and a point. `Reversi` keeps the list of moves.
@@ -35,7 +35,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 
 ## Testing
 
-`test/golden.test.js` plays fixed-random games through both `.js` and `.min.js` to completion, compares recorded values, and checks legal moves against an independently written rules implementation. `test/golden-hard.test.js` keeps the hard setting in a separate file because one game takes seconds and `node --test` runs files concurrently. Change recorded values only for an intentional behavior change and explain why in the commit. There are no tests for the page (`func.js`) or Electron (`main.js`).
+`test/golden.test.js` plays fixed-random games through both `.js` and `.min.js` to completion, compares recorded values, and checks legal moves against an independently written rules implementation. `test/golden-hard.test.js` keeps the hard setting in a separate file because one game takes seconds and `node --test` runs files concurrently. `test/page.test.js` checks page rendering, moves, color conversion, and settings with both minified and source scripts. `test/main.test.js` checks the Electron window lifecycle using a fake Electron module. `test/support/page.js` loads `docs/index.html` in jsdom with deterministic randomness and local resources only. Change recorded values only for an intentional behavior change and explain why in the commit.
 
 ## Git workflow
 
