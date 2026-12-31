@@ -5,6 +5,7 @@ trigger: always_on
 
 - Use TDD: write a failing test, make it pass, then refactor.
 - Keep tests deterministic. Fix `Math.random` when testing CPU play.
-- When changing `docs/js/X.js`, make the same change to `docs/js/X.min.js`.
-- Preserve CRLF line endings in `docs/`.
-- Do not add Biome rule exclusions; disabled rules correspond to existing violations in `docs/**` and `gulpfile.js`.
+- Do not edit shared page files in `docs/` by hand. Change them in reversigo and sync a tag with `scripts/shared-page.sh`.
+- Put app-specific browser code and assets in `docs/local/`.
+- Preserve the existing line endings in `docs/main.js`.
+- Do not add Biome rule exclusions; keep the existing exception for `gulpfile.js` only.
