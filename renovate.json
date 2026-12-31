@@ -24,7 +24,7 @@
     },
     {
       "description": "This runs only on a production release, so no PR check tries it",
-      "matchDepNames": ["actions/create-release"],
+      "matchDepNames": ["mathieudutour/github-tag-action", "ncipollo/release-action"],
       "groupName": "release actions",
       "groupSlug": "release-actions"
     }
