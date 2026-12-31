@@ -10,6 +10,8 @@ const url = require('node:url');
 let mainWindow;
 
 function createWindow() {
+  // Electronは既定でスペルチェック用の辞書をGoogleからダウンロードするので、使わないように止める。
+  electron.session.defaultSession.setSpellCheckerLanguages([]);
   // メインウィンドウを作成します
   mainWindow = new BrowserWindow({
     width: 800,

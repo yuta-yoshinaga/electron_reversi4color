@@ -1,3 +1,5 @@
 .agents/** linguist-vendored
 .claude/** linguist-vendored
 docs/** -text
+*.iss text eol=crlf
+*.ps1 text eol=crlf

@@ -17,7 +17,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 - `bash scripts/shared-hooks.sh check` verifies shared hooks, and `bash scripts/shared-page.sh check` the shared page (both require network access).
 - Run all hook tests in parallel: `ls .claude/hooks/*.test.sh .claude/hooks/lib/*.test.sh .agents/hooks/*.test.sh | xargs -P 8 -I{} sh -c 'bash {} >/dev/null 2>&1 || echo "FAIL {}"'`.
 - For real browser and Electron tests, run `cd e2e && npm ci`, install browsers with `npx playwright install chromium webkit`, then use `npm test -- --project=chromium`, `npm test -- --project=webkit`, or `xvfb-run -a npm test -- --project=electron`. Electron testing also needs root `npm ci` and `npx install-electron`.
-- `node win-build.js` builds the Windows app with the Electron version of `package.json`; the `*-build.bat` files build one platform each. `gulp create_windows_installer` then builds the Windows installer; it needs `gulp` and `electron-windows-installer`, which this repository does not install. Electron 45 does not run on Windows 7 or 8.
+- `node win-build.js <version>` builds the Windows app; `installer/reversi4color.iss` and `.github/workflows/windows-installer.yml` build and test the installer. `test/windows-installer.ps1` runs only in CI because it changes Windows settings. Electron 45 does not run on Windows 7 or 8.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ Several colors with the most stones are a draw, but a person against the CPUs wh
 
 ## Git workflow
 
-Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site. A push to `master` runs `release-tag.yml`, which creates the next tag and GitHub Release.
+Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site. A push to `master` creates a tag and release, with the installer tested first and its `.exe` attached.
 
 ## Updates
 
@@ -59,7 +59,3 @@ The other hooks are copies of the versions in `go_trumpcards`, listed in `.claud
 Hooks run before a command is approved, so start Python with `-I`, and in another repository do not run git commands that read the work tree (`status`, `diff`, `ls-files`): they start the program in its `core.fsmonitor`.
 
 Use the `land-pr` skill to check whether a pull request is ready, the `mutation-proof` skill to show a test catches a regression, and the `vacuous-test-hunter` agent to review test assertions. JavaScript rules are in `.claude/rules/javascript.md`. When a job of `ci.yml` is renamed, change its name in `merge-gate.sh` and `skill-scripts.test.sh` too.
-
-## Known debt
-
-`Setup/` still lists the files of the old app and needs to be made again in Visual Studio. Biome rules are disabled for existing code in `gulpfile.js`.
