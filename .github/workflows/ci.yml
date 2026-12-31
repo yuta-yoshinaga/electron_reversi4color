@@ -98,11 +98,6 @@ jobs:
         run: npm ci
       - working-directory: e2e
         run: xvfb-run -a npm test -- --project=electron
-      - name: Build the Windows app
-        run: |
-          node win-build.js
-          test -f Reversi4Color-win32-x64/Reversi4Color.exe
-          test -f Reversi4Color-win32-x64/resources/app/local/engine.js
 
   shared-page:
     name: Shared Page
@@ -112,3 +107,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check the shared page
         run: bash scripts/shared-page.sh check
+
+  windows-installer:
+    name: Windows Installer
+    uses: ./.github/workflows/windows-installer.yml
+    with:
+      version: "0.0.1"

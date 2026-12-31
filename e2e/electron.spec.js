@@ -1,4 +1,5 @@
 // Starts docs/ in the Electron of package.json, as `npm start` does.
+// With REVERSI_APP, starts that built app instead and expects REVERSI_VERSION.
 const { test, expect, _electron } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,13 +7,15 @@ const path = require('node:path');
 test('a game goes on after the app was closed', async () => {
   const testInfo = test.info();
   const problems = [];
+  const built = process.env.REVERSI_APP;
   const docs = testInfo.outputPath('リバーシ %20 #1'); // The app may be in any folder.
-  fs.cpSync(path.join(__dirname, '..', 'docs'), docs, { recursive: true });
+  if (!built) fs.cpSync(path.join(__dirname, '..', 'docs'), docs, { recursive: true });
+  const netLog = testInfo.outputPath('net-log.json');
   async function launch() {
     const app = await _electron.launch({
-      executablePath: require('../node_modules/electron'),
+      executablePath: built || require('../node_modules/electron'),
       // The sandbox of Chromium needs rights that CI does not have.
-      args: [...(process.env.CI ? ['--no-sandbox'] : []), `--user-data-dir=${testInfo.outputPath('profile')}`, docs],
+      args: [...(process.env.CI ? ['--no-sandbox'] : []), `--user-data-dir=${testInfo.outputPath('profile')}`, `--log-net-log=${netLog}`, ...(built ? [] : [docs])],
     });
     const page = await app.firstWindow();
     await page.waitForLoadState('load'); // The reload below would cancel requests, which counts as a problem.
@@ -28,6 +31,7 @@ test('a game goes on after the app was closed', async () => {
   const stones = (page) => page.locator('.stone_black, .stone_white, .stone_blue, .stone_red');
 
   const first = await launch();
+  if (built) expect(await first.app.evaluate(({ app }) => app.getVersion())).toBe(process.env.REVERSI_VERSION);
   await expect(stones(first.page)).toHaveCount(16);
   expect(await first.page.evaluate(() => typeof require)).toBe('undefined');
   await first.page.locator('.cell_back_blue, .cell_back_red').first().click();
@@ -35,6 +39,10 @@ test('a game goes on after the app was closed', async () => {
   await expect(first.page.locator('.reversi_field')).toHaveAttribute('data-busy', 'false', { timeout: 15_000 });
   const score = await first.page.locator('.cur_sts_msg').textContent();
   await first.app.close();
+  // The page events above do not show what Electron itself requests, such as its spelling dictionaries.
+  const log = fs.readFileSync(netLog, 'utf8');
+  expect(log).toContain('"constants"');
+  expect([...new Set(log.match(/"url":"(?:https?|wss?):[^"]+/g))]).toEqual([]);
 
   const second = await launch();
   await expect(second.page.locator('.cur_sts_msg')).toHaveText(score);
