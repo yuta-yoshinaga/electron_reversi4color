@@ -29,15 +29,29 @@ jobs:
           # Tags in this repository omit the leading v.
           tag_prefix: ''
 
-  installer:
+  windows:
     needs: version
     if: needs.version.outputs.new_tag != ''
     uses: ./.github/workflows/windows-installer.yml
     with:
       version: ${{ needs.version.outputs.new_version }}
 
+  linux:
+    needs: version
+    if: needs.version.outputs.new_tag != ''
+    uses: ./.github/workflows/linux-package.yml
+    with:
+      version: ${{ needs.version.outputs.new_version }}
+
+  mac:
+    needs: version
+    if: needs.version.outputs.new_tag != ''
+    uses: ./.github/workflows/mac-package.yml
+    with:
+      version: ${{ needs.version.outputs.new_version }}
+
   release:
-    needs: [version, installer]
+    needs: [version, windows, linux, mac]
     if: needs.version.outputs.new_tag != ''
     runs-on: ubuntu-latest
     permissions:
@@ -59,8 +73,8 @@ jobs:
       - if: steps.tip.outputs.current == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: windows-installer
-      # Let the release create the tag after the installer has passed its tests.
+          merge-multiple: true
+      # Let the release create the tag after all installers have passed their tests.
       # An earlier tag makes a retry think there is nothing left to release after a failure.
       - name: Create a GitHub release
         if: steps.tip.outputs.current == 'true'
@@ -70,6 +84,10 @@ jobs:
           commit: ${{ github.sha }}
           name: Release ${{ needs.version.outputs.new_tag }}
           body: ${{ needs.version.outputs.changelog }}
-          artifacts: Reversi4Color-Setup-${{ needs.version.outputs.new_version }}.exe
+          artifacts: >-
+            Reversi4Color-Setup-${{ needs.version.outputs.new_version }}.exe,
+            reversi4color_${{ needs.version.outputs.new_version }}_amd64.deb,
+            Reversi4Color-${{ needs.version.outputs.new_version }}-mac-arm64.dmg,
+            Reversi4Color-${{ needs.version.outputs.new_version }}-mac-x64.dmg
           artifactErrorsFailBuild: true
           immutableCreate: true

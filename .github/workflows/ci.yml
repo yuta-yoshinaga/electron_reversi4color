@@ -113,3 +113,15 @@ jobs:
     uses: ./.github/workflows/windows-installer.yml
     with:
       version: "0.0.1"
+
+  linux-package:
+    name: Linux Package
+    uses: ./.github/workflows/linux-package.yml
+    with:
+      version: "0.0.1"
+
+  mac-package:
+    name: Mac Package
+    uses: ./.github/workflows/mac-package.yml
+    with:
+      version: "0.0.1"
