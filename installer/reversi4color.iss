@@ -56,6 +56,7 @@ var
   AppPath: string;
   LockFile: TFileStream;
   AppRunning: Boolean;
+  Attempt: Integer;
 begin
   Result := True;
   AppPath := ExpandConstant('{app}\Reversi4Color.exe');
@@ -63,15 +64,22 @@ begin
     Exit;
 
   repeat
-    AppRunning := False;
-    try
-      LockFile := TFileStream.Create(AppPath, fmOpenReadWrite or fmShareExclusive);
+    // Windows can hold the file for a moment after the app has ended.
+    for Attempt := 1 to 10 do
+    begin
+      AppRunning := False;
       try
-      finally
-        LockFile.Free;
+        LockFile := TFileStream.Create(AppPath, fmOpenReadWrite or fmShareExclusive);
+        try
+        finally
+          LockFile.Free;
+        end;
+      except
+        AppRunning := True;
       end;
-    except
-      AppRunning := True;
+      if not AppRunning then
+        Break;
+      Sleep(300);
     end;
 
     if AppRunning then
