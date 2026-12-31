@@ -10,14 +10,15 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 
 ## Commands
 
-- `npm ci` installs root development tools; the root `package.json` is for tools only. The app manifest is `docs/package.json`.
+- `npm ci` installs root development tools, including Electron 45.8.3. Run `npx install-electron` to install the Electron binary, then `npm start` to launch `docs/`. The app manifest is `docs/package.json`.
 - `npm test` runs the Node tests.
 - `node --test test/golden.test.js` runs the ordinary golden games.
 - `npm run coverage` checks `docs/js` line and branch coverage at 80% each.
 - `npm run lint` runs Biome.
 - `bash scripts/shared-hooks.sh check` verifies shared hooks (requires network access).
 - Run all hook tests in parallel: `ls .claude/hooks/*.test.sh .claude/hooks/lib/*.test.sh .agents/hooks/*.test.sh | xargs -P 8 -I{} sh -c 'bash {} >/dev/null 2>&1 || echo "FAIL {}"'`.
-- After `npm ci`, `node win-build.js` builds the Windows app with Electron 1.4.15. The `electron-packager` commands in `linux-build.bat`, `mac-build.bat`, and `win-build.bat` work when prefixed with `npx`, using the root `@electron/packager` devDependency. `gulp create_windows_installer` then builds the Windows installer; it needs `gulp` and `electron-windows-installer`, which this repository does not install.
+- For real browser and Electron tests, run `cd e2e && npm ci`, install browsers with `npx playwright install chromium webkit`, then use `npm test -- --project=chromium`, `npm test -- --project=webkit`, or `xvfb-run -a npm test -- --project=electron`. Electron testing also needs root `npm ci` and `npx install-electron`.
+- `node win-build.js` builds the Windows app with the Electron version of `package.json`; the `*-build.bat` files build one platform each. `gulp create_windows_installer` then builds the Windows installer; it needs `gulp` and `electron-windows-installer`, which this repository does not install. Electron 45 does not run on Windows 7 or 8.
 
 ## Architecture
 
@@ -59,4 +60,4 @@ Use the `land-pr` skill to check whether a pull request is ready, the `mutation-
 
 ## Known debt
 
-Electron 1.4.15 and jQuery 1.12.4 are old. Biome rules are disabled for existing code in `docs/**` and `gulpfile.js`.
+jQuery 1.12.4 is old. Biome rules are disabled for existing code in `docs/**` and `gulpfile.js`.

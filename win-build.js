@@ -1,5 +1,6 @@
 const path = require("node:path");
 const appPackage = require("./docs/package.json");
+const toolsPackage = require("./package.json");
 
 const options = {
     name: appPackage.name,
@@ -8,7 +9,7 @@ const options = {
     icon: path.join(__dirname, "docs/images/favicon.ico"),
     platform: "win32",
     arch: "x64",
-    electronVersion: "1.4.15",
+    electronVersion: toolsPackage.devDependencies.electron,
     overwrite: true,
     asar: false,
     appVersion: appPackage.version,

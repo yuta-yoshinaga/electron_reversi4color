@@ -11,11 +11,7 @@ async function loadPage({ scripts = 'min', storage = {}, seed = 1 } = {}) {
   const alerts = [];
   let state = seed;
   const virtualConsole = new VirtualConsole();
-  virtualConsole.on('jsdomError', (error) => {
-    if (error.type !== 'unhandled-exception' || !/ReferenceError: require is not defined/.test(error.cause?.stack || error.message)) {
-      errors.push(error);
-    }
-  });
+  virtualConsole.on('jsdomError', (error) => errors.push(error));
   let html = fs.readFileSync(PAGE, 'utf8');
   if (scripts === 'source') {
     for (const name of SOURCE_NAMES) html = html.replace(`./js/${name}.min.js`, `./js/${name}.js`);
