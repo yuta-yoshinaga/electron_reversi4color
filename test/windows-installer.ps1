@@ -2,6 +2,8 @@
 param(
   [Parameter(Mandatory)] [string] $Installer,
   [Parameter(Mandatory)] [string] $Version,
+  [Parameter(Mandatory)] [string] $NextInstaller,
+  [Parameter(Mandatory)] [string] $NextVersion,
   [Parameter(Mandatory)] [string] $LogDir
 )
 $ErrorActionPreference = 'Stop'
@@ -13,6 +15,11 @@ $shortcuts = @(
   (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Reversi4Color.lnk')
 )
 New-Item -ItemType Directory -Force $LogDir | Out-Null
+$data = Join-Path $env:APPDATA 'Reversi4Color'
+New-Item -ItemType Directory -Force $data | Out-Null
+# A window without test options would otherwise ask GitHub for a newer release and offer it.
+$state = @{ auto = $true; lastCheck = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() } | ConvertTo-Json -Compress
+[IO.File]::WriteAllText((Join-Path $data 'updates.json'), $state, [Text.UTF8Encoding]::new($false))
 
 function Assert($condition, $message) {
   if (-not $condition) { throw "FAILED: $message" }
@@ -92,6 +99,21 @@ foreach ($i in 1..60) {
 }
 Assert (-not (Get-Process Reversi4Color -ErrorAction SilentlyContinue)) 'the app ends when its window closes'
 
+$env:REVERSI_UPDATE = (Get-Item $NextInstaller).FullName
+$env:REVERSI_UPDATE_VERSION = $NextVersion
+Push-Location (Join-Path $root 'e2e')
+try {
+  npx playwright test --project=electron --workers=1 update.spec.js
+  Assert ($LASTEXITCODE -eq 0) 'the installed app updates and resumes the game'
+} finally {
+  Pop-Location
+  Remove-Item Env:REVERSI_UPDATE -ErrorAction SilentlyContinue
+  Remove-Item Env:REVERSI_UPDATE_VERSION -ErrorAction SilentlyContinue
+}
+$entries = @(Entries)
+Assert ($entries.Count -eq 1) 'the update leaves one entry in the list of apps'
+Assert ($entries[0].DisplayVersion -eq $NextVersion) "the updated entry shows $NextVersion"
+
 # Windows can keep the exe locked for a moment after the app has ended. The uninstaller must wait for that.
 $lock = [IO.File]::Open("$app\Reversi4Color.exe", 'Open', 'Read', 'Read')
 $release = Start-ThreadJob { Start-Sleep -Milliseconds 1500; ($using:lock).Dispose() }
@@ -105,4 +127,4 @@ foreach ($i in 1..60) {
   Start-Sleep -Milliseconds 500
 }
 Assert (-not $left) "the uninstaller removes everything ($left)"
-Assert (Test-Path "$env:APPDATA\Reversi4Color") 'the saved games stay'
+Assert (@(Get-ChildItem -File "$data\Local Storage\leveldb" -ErrorAction SilentlyContinue).Count -gt 0) 'the saved games stay'
