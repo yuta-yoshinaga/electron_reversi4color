@@ -33,7 +33,7 @@ if [[ "$1 $2" == 'pr view' ]]; then
   [[ "$*" != *comments* ]] || data='{"comments":[]}'
   jq -r "${*: -1}" <<< "$data"
 elif [[ "$1 $2" == 'pr checks' ]]; then
-  jobs='[{"bucket":"pass","name":"Hook Tests"},{"bucket":"pass","name":"Lint"},{"bucket":"pass","name":"Tests"}]'
+  jobs='[{"bucket":"pass","event":"pull_request","name":"Hook Tests"},{"bucket":"pass","event":"pull_request","name":"Lint"},{"bucket":"pass","event":"pull_request","name":"Tests"}]'
   case ${GH_MODE:-green} in
     pending) data=$(jq -c '.[0].bucket="pending"' <<< "$jobs") ;;
     failing) data=$(jq -c '.[0].bucket="fail"' <<< "$jobs") ;;
@@ -41,11 +41,17 @@ elif [[ "$1 $2" == 'pr checks' ]]; then
     missing) data=$(jq -c '.[1:]' <<< "$jobs") ;;
     no-tests) data=$(jq -c '.[0:2]' <<< "$jobs") ;;
     aging-four) data=$(jq -c '.[0:2]+[{"bucket":"pending","name":"renovate/stability-days"}]' <<< "$jobs") ;;
+    push-only) data=$(jq -c 'map(.event="push")' <<< "$jobs") ;;
+    push-tests) data=$(jq -c '.[0:2]+[.[2]|.event="push"]' <<< "$jobs") ;;
+    push-and-pr) data=$(jq -c '.+map(.event="push")' <<< "$jobs") ;;
+    push-failing) data=$(jq -c '.+[.[0]|.event="push"|.bucket="fail"]' <<< "$jobs") ;;
     others) data='[{"bucket":"pass","name":"Other workflow"}]' ;;
     aging) data=$(jq -c '.+[{"bucket":"pending","name":"renovate/stability-days"}]' <<< "$jobs") ;;
     *) data=$jobs ;;
   esac
-  printf '%s\n' "$data"
+  # Like gh, report only the fields that were asked for.
+  fields=''; while (($#)); do [[ $1 != --json ]] || fields=$2; shift; done
+  jq -c --arg fields "$fields" '($fields|split(",")) as $f | map(with_entries(select(.key as $k | $f|index($k))))' <<< "$data"
 elif [[ "$1" == api ]]; then echo '[]'; fi
 GH
 chmod +x "$TMP/bin/gh"
@@ -63,6 +69,11 @@ check 'merge gate other workflow only blocks' 1 env GH_MODE=others GH_SHA=abc123
 check 'merge gate gh failure blocks' 1 env GH_MODE=fail GH_SHA=abc123 bash "$merge" 12 abc123
 check 'merge gate ignores the pending age of an update' 0 env GH_MODE=aging GH_SHA=abc123 bash "$merge" 12 abc123
 check 'merge gate missing two required jobs and pending age blocks' 1 env GH_MODE=aging-four GH_SHA=abc123 bash "$merge" 12 abc123
+# A pull request from develop to master also lists the runs of the push to develop.
+check 'merge gate push checks only blocks' 1 env GH_MODE=push-only GH_SHA=abc123 bash "$merge" 12 abc123
+check 'merge gate required job only from a push blocks' 1 env GH_MODE=push-tests GH_SHA=abc123 bash "$merge" 12 abc123
+check 'merge gate push and pull request checks pass' 0 env GH_MODE=push-and-pr GH_SHA=abc123 bash "$merge" 12 abc123
+check 'merge gate failing push check blocks' 1 env GH_MODE=push-failing GH_SHA=abc123 bash "$merge" 12 abc123
 check 'merge gate transient connection recovers' 0 env GH_MODE=flaky GH_SHA=abc123 bash "$merge" 12 abc123
 mutate="$repo/.claude/skills/mutation-proof/scripts/mutate.sh"
 printf 'const state = "ORIGINAL"\n' > "$TMP/sample.js"
