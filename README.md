@@ -65,9 +65,13 @@ sudo apt install ./reversi4color_x.y.z_amd64.deb
 
 アプリの一覧か、`reversi4color` コマンドで起動します。アンインストールは `sudo apt remove reversi4color` です。
 
+### 更新
+
+アプリは起動時に 1 日 1 回まで新しい版を確認し、見つかると知らせます。Windows は「更新する」を選ぶと、ダウンロードから入れ替えまで自動で行います。Mac と Linux はダウンロードページが開き、最初と同じ手順で入れてください。メニューの「更新」から今すぐ確認でき、起動時の自動確認も止められます。2.2.0 以前にはこの機能がないため、一度手で新しい版を入れてください。
+
 ## データの保存と通信
 
-対局、設定、戦績は、ブラウザまたはアプリの中だけに保存し、どこにも送りません。アプリのデータは次の場所にあり、アンインストールしても残ります。
+対局、設定、戦績はブラウザまたはアプリの中だけに保存し、送信しません。アプリは新しい版の確認のため GitHub に接続しますが、対局や設定は送りません。起動時の確認はメニューの「更新」から止められます。アプリのデータは次の場所にあり、アンインストールしても残ります。
 
 - Windows: `%APPDATA%\Reversi4Color`
 - Mac: `~/Library/Application Support/Reversi4Color`
@@ -94,6 +98,7 @@ npm start
 | 場所 | 役割 |
 |---|---|
 | `docs/local/engine.js` | リバーシのルール、CPU、待った、対局の保存 |
+| `docs/local/updater.js` | アプリの更新確認と Windows の更新 |
 | `docs/main.js` | Electron のウィンドウ |
 | `docs/` のほかのファイル | 画面（HTML、CSS、jQuery）。[reversigo](https://github.com/yuta-yoshinaga/reversigo) と共通で、直すときは reversigo 側を直します |
 | `app-build.js`、`installer/` | Windows・Mac・Linux 用の配布物の作成 |
