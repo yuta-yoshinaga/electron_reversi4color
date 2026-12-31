@@ -1,0 +1,49 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "docs/js/*.js",
+      "docs/main.js",
+      "gulpfile.js",
+      "test/**",
+      "biome.json",
+      "package.json",
+      "!docs/js/*.min.js",
+      "!docs/js/bootstrap.js",
+      "!docs/js/npm.js"
+    ]
+  },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": { "preset": "recommended" }
+  },
+  "overrides": [
+    {
+      "includes": ["docs/**", "gulpfile.js"],
+      "linter": {
+        "rules": {
+          "complexity": { "useArrowFunction": "off" },
+          "correctness": {
+            "noInnerDeclarations": "off",
+            "noUnusedFunctionParameters": "off",
+            "noUnusedVariables": "off",
+            "useParseIntRadix": "off"
+          },
+          "style": {
+            "useArrayLiterals": "off",
+            "useNodejsImportProtocol": "off",
+            "useTemplate": "off"
+          },
+          "suspicious": {
+            "noDoubleEquals": "off",
+            "noRedeclare": "off",
+            "noUselessEscapeInString": "off"
+          }
+        }
+      }
+    }
+  ]
+}
