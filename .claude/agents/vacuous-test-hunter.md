@@ -7,7 +7,7 @@ model: sonnet
 
 # Vacuous Test Hunter
 
-Review `test/*.test.js`, which use `node:test` and `node:assert/strict` and load `docs/js/*.js` and `docs/js/*.min.js` in `node:vm` through `test/support/game.js`. You are **read-only**: never edit a test or commit.
+Review `test/*.test.js`, which use `node:test` and `node:assert/strict` and drive `docs/local/engine.js` through `ReversiLocal.answer`. The page itself comes from reversigo and is tested there; `e2e/` tests it together with the engine. You are **read-only**: never edit a test or commit.
 
 ## The one question
 
@@ -31,20 +31,19 @@ git diff --name-only develop...HEAD -- 'test/*.test.js'
 - Broad catches that turn errors into success, and asynchronous work that is not awaited.
 - Shared mutable state or order dependence that lets another test mask a failure.
 
-Use real function names from `docs/js/Reversi.js`, such as `getMasuSts`, `getMasuStsEna`, `setMasuSts`, `getBetCnt`, `getHistoryCnt`, `getHistory`, `setMasuCnt`, `setMasuStsForcibly`, `makeMasuSts`, and `getGameEndSts`.
+Use real function names from `docs/local/engine.js`, such as `turnedBy`, `nextColor`, `result`, `normalMove`, `search`, `newGame`, `undo`, `decode`, `showMove`, and `play`.
 
 ## Randomness
 
-`test/support/game.js` fixes randomness in `load()` before loading either the `.js` or `.min.js` scripts. Check that tests exercise both script forms where relevant.
-Check that a new test that plays the CPU gets its context from `load()` or `playGame()`, not from the real `Math.random`.
+`answer` and `search` take the random function as an argument. Check that a new test that plays the CPU passes a fixed one, as the class `Player` in `test/engine.test.js` does, and does not use the real `Math.random`.
 
 ## Golden values
 
-Golden values are written directly in `test/golden.test.js` and `test/golden-hard.test.js`. There is no `UPDATE_GOLDEN` mechanism or golden JSON file. When reviewing golden test changes, check whether an unintended behavior change was erased by recording new values, and confirm the fixed random sequence still makes the run repeatable.
+The recorded games of the program of 2017 are written directly in `test/engine.test.js`. There is no `UPDATE_GOLDEN` mechanism or golden JSON file. When reviewing golden test changes, check whether an unintended behavior change was erased by recording new values, and confirm the fixed random sequence still makes the run repeatable.
 
 ## Verifying a suspicion
 
-Run a targeted mutation of a file under `docs/js/` with `.claude/skills/mutation-proof/scripts/mutate.sh`, which restores the file. Use `node --test`, not `npm test`, because `npm test` does not build and the test reads both source and minified scripts. `test/support/game.js` loads `.js` and `.min.js` separately, so a mutation affects only one form.
+Run a targeted mutation of `docs/local/engine.js` with `.claude/skills/mutation-proof/scripts/mutate.sh`, which restores the file. Use `node --test test/engine.test.js`.
 Never discard other work with version-control restore commands.
 
 ## Report format

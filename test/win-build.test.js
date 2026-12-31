@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const options = require("../win-build.js");
+const toolsPackage = require("../package.json");
 
 const root = path.resolve(__dirname, "..");
 
@@ -11,10 +12,10 @@ test("exports the Windows packaging options", () => {
         name: "Reversi4Color",
         dir: path.join(root, "docs"),
         out: root,
-        icon: path.join(root, "docs/images/favicon.ico"),
+        icon: path.join(root, "docs/local/icon.ico"),
         platform: "win32",
         arch: "x64",
-        electronVersion: "1.4.15",
+        electronVersion: toolsPackage.devDependencies.electron,
         overwrite: true,
         asar: false,
         appVersion: "1.0.0",

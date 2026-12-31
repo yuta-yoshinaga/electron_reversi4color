@@ -3,8 +3,8 @@ const electron = require('electron');
 const app = electron.app;
 const BrowserWindow = electron.BrowserWindow;
 
-const path = require('path');
-const url = require('url');
+const path = require('node:path');
+const url = require('node:url');
 
 // メインウィンドウ
 let mainWindow;
@@ -14,22 +14,18 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
-    icon: path.join(__dirname, 'images/icon-sm.png'),
+    icon: path.join(__dirname, 'local/icon-sm.png'),
   });
 
   // メインウィンドウに表示するURLを指定します
   // （今回はmain.jsと同じディレクトリのindex.html）
-  mainWindow.loadURL(url.format({
-    pathname: path.join(__dirname, 'index.html'),
-    protocol: 'file:',
-    slashes: true,
-  }));
+  mainWindow.loadURL(url.pathToFileURL(path.join(__dirname, 'index.html')).href);
 
   // デベロッパーツールの起動
   //mainWindow.webContents.openDevTools();
 
   // メインウィンドウが閉じられたときの処理
-  mainWindow.on('closed', function () {
+  mainWindow.on('closed', () => {
     mainWindow = null;
   });
 }
@@ -38,14 +34,14 @@ function createWindow() {
 app.on('ready', createWindow);
 
 // 全てのウィンドウが閉じたときの処理
-app.on('window-all-closed', function () {
+app.on('window-all-closed', () => {
   // macOSのとき以外はアプリケーションを終了させます
   if (process.platform !== 'darwin') {
     app.quit();
   }
 });
 // アプリケーションがアクティブになった時の処理(Macだと、Dockがクリックされた時）
-app.on('activate', function () {
+app.on('activate', () => {
   /// メインウィンドウが消えている場合は再度メインウィンドウを作成する
   if (mainWindow === null) {
     createWindow();

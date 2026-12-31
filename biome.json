@@ -3,16 +3,14 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "includes": [
-      "docs/js/*.js",
+      "docs/local/*.js",
       "docs/main.js",
       "gulpfile.js",
       "win-build.js",
       "test/**",
+      "e2e/*.js",
       "biome.json",
-      "package.json",
-      "!docs/js/*.min.js",
-      "!docs/js/bootstrap.js",
-      "!docs/js/npm.js"
+      "package.json"
     ]
   },
   "formatter": { "enabled": false },
@@ -23,7 +21,7 @@
   },
   "overrides": [
     {
-      "includes": ["docs/**", "gulpfile.js"],
+      "includes": ["gulpfile.js"],
       "linter": {
         "rules": {
           "complexity": { "useArrowFunction": "off" },

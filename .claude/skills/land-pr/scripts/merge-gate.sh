@@ -35,7 +35,7 @@ if [ -z "$failing" ]; then say ok 'no failing, cancelled, or unknown checks'; el
 # Other workflows report checks of their own, so a number is no proof that the tests ran.
 # gh also lists the runs of a push to develop for a pull request from develop to master. They
 # tested another commit than the merge result, so they do not count here.
-required='["Hook Tests","Lint","Tests"]'
+required='["Hook Tests","Lint","Tests","Browser Tests (chromium)","Browser Tests (webkit)","Electron","Shared Page"]'
 if missing=$(printf '%s' "$checks" | jq -r --argjson required "$required" '$required - [.[]|select(.bucket=="pass" and .event!="push").name] | join(", ")' 2>/dev/null) && [ -z "$missing" ]; then say ok 'every test and lint job passed'; else say FAIL "not passed or not reported: ${missing:-unreadable}"; fail=1; fi
 # An empty array satisfies the all-green check above; review text still needs a human read.
 if ! comments=$(gh pr view "$pr" --json comments --jq '[.comments[]]|length' 2>/dev/null); then say FAIL 'cannot retrieve review comments'; fail=1; else say note "$comments review comment(s) -- read them all"; fi
