@@ -8,4 +8,4 @@ trigger: always_on
 - Do not edit shared page files in `docs/` by hand. Change them in reversigo and sync a tag with `scripts/shared-page.sh`.
 - Put app-specific browser code and assets in `docs/local/`.
 - Preserve the existing line endings in `docs/main.js`.
-- Do not add Biome rule exclusions; keep the existing exception for `gulpfile.js` only.
+- Do not add Biome rule exclusions.

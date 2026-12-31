@@ -33,7 +33,7 @@ if [[ "$1 $2" == 'pr view' ]]; then
   [[ "$*" != *comments* ]] || data='{"comments":[]}'
   jq -r "${*: -1}" <<< "$data"
 elif [[ "$1 $2" == 'pr checks' ]]; then
-  jobs='[{"bucket":"pass","event":"pull_request","name":"Hook Tests"},{"bucket":"pass","event":"pull_request","name":"Lint"},{"bucket":"pass","event":"pull_request","name":"Tests"},{"bucket":"pass","event":"pull_request","name":"Browser Tests (chromium)"},{"bucket":"pass","event":"pull_request","name":"Browser Tests (webkit)"},{"bucket":"pass","event":"pull_request","name":"Electron"},{"bucket":"pass","event":"pull_request","name":"Shared Page"}]'
+  jobs='[{"bucket":"pass","event":"pull_request","name":"Hook Tests"},{"bucket":"pass","event":"pull_request","name":"Lint"},{"bucket":"pass","event":"pull_request","name":"Tests"},{"bucket":"pass","event":"pull_request","name":"Browser Tests (chromium)"},{"bucket":"pass","event":"pull_request","name":"Browser Tests (webkit)"},{"bucket":"pass","event":"pull_request","name":"Electron"},{"bucket":"pass","event":"pull_request","name":"Shared Page"},{"bucket":"pass","event":"pull_request","name":"Windows Installer / Build and Test"}]'
   case ${GH_MODE:-green} in
     pending) data=$(jq -c '.[0].bucket="pending"' <<< "$jobs") ;;
     failing) data=$(jq -c '.[0].bucket="fail"' <<< "$jobs") ;;

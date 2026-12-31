@@ -43,7 +43,15 @@ for (const kind of ['http', 'file']) {
     const START = 'プレイヤー1 = 4 プレイヤー2 = 4 プレイヤー3 = 4 プレイヤー4 = 4';
 
     // open starts the page. stored holds the values that localStorage has at the first visit.
-    async function open(page, stored = {}) {
+    async function open(page, stored) {
+      if (stored) {
+        // Another file of the same origin. An init script that uses localStorage would run at every load,
+        // and under load Chromium then sometimes showed the page of a file an empty storage after a reload.
+        await page.goto(new URL('manifest.json', urls[kind]).href);
+        await page.evaluate((values) => {
+          for (const [key, value] of Object.entries(values)) localStorage.setItem(key, JSON.stringify(value));
+        }, stored);
+      }
       page.on('pageerror', (error) => problems.push(error.message));
       page.on('request', (request) => {
         const own = request.url().startsWith(kind === 'http' ? urls.http : 'file:');
@@ -53,10 +61,6 @@ for (const kind of ['http', 'file']) {
       page.on('response', (response) => {
         if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
       });
-      await page.addInitScript((values) => {
-        if (localStorage.length > 0) return;
-        for (const [key, value] of Object.entries(values)) localStorage.setItem(key, JSON.stringify(value));
-      }, stored);
       await page.goto(urls[kind]);
       await idle(page);
     }

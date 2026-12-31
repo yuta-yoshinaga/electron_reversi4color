@@ -5,7 +5,6 @@
     "includes": [
       "docs/local/*.js",
       "docs/main.js",
-      "gulpfile.js",
       "win-build.js",
       "test/**",
       "e2e/*.js",
@@ -18,31 +17,5 @@
   "linter": {
     "enabled": true,
     "rules": { "preset": "recommended" }
-  },
-  "overrides": [
-    {
-      "includes": ["gulpfile.js"],
-      "linter": {
-        "rules": {
-          "complexity": { "useArrowFunction": "off" },
-          "correctness": {
-            "noInnerDeclarations": "off",
-            "noUnusedFunctionParameters": "off",
-            "noUnusedVariables": "off",
-            "useParseIntRadix": "off"
-          },
-          "style": {
-            "useArrayLiterals": "off",
-            "useNodejsImportProtocol": "off",
-            "useTemplate": "off"
-          },
-          "suspicious": {
-            "noDoubleEquals": "off",
-            "noRedeclare": "off",
-            "noUselessEscapeInString": "off"
-          }
-        }
-      }
-    }
-  ]
+  }
 }
