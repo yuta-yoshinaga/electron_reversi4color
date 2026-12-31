@@ -17,7 +17,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 - `bash scripts/shared-hooks.sh check` verifies shared hooks, and `bash scripts/shared-page.sh check` the shared page (both require network access).
 - Run all hook tests in parallel: `ls .claude/hooks/*.test.sh .claude/hooks/lib/*.test.sh .agents/hooks/*.test.sh | xargs -P 8 -I{} sh -c 'bash {} >/dev/null 2>&1 || echo "FAIL {}"'`.
 - For real browser and Electron tests, run `cd e2e && npm ci`, install browsers with `npx playwright install chromium webkit`, then use `npm test -- --project=chromium`, `npm test -- --project=webkit`, or `xvfb-run -a npm test -- --project=electron`. Electron testing also needs root `npm ci` and `npx install-electron`.
-- `node win-build.js <version>` builds the Windows app; `installer/reversi4color.iss` and `.github/workflows/windows-installer.yml` build and test the installer. `test/windows-installer.ps1` runs only in CI because it changes Windows settings. Electron 45 does not run on Windows 7 or 8.
+- `node app-build.js <version> <platform> <arch>` builds the app. `installer/reversi4color.iss`, `installer/linux.sh`, and `installer/mac.sh`, with `.github/workflows/windows-installer.yml`, `linux-package.yml`, and `mac-package.yml`, build and test the installers. `test/windows-installer.ps1` and `test/linux-package.sh` run only in CI because they change system settings. `mac.sh` and `mac-package.sh` require macOS. The icons `installer/icon.png` and `installer/icon.icns` were made from the 256px `docs/local/icon.ico`. The Mac app has no developer signature; it uses ad-hoc signing only. Electron 45 does not run on Windows 7 or 8.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ Several colors with the most stones are a draw, but a person against the CPUs wh
 
 ## Git workflow
 
-Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site. A push to `master` creates a tag and release, with the installer tested first and its `.exe` attached.
+Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site. After every distributable has passed its test, a push to `master` creates the tag and release with all distributables attached.
 
 ## Updates
 

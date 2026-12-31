@@ -5,7 +5,7 @@
     "includes": [
       "docs/local/*.js",
       "docs/main.js",
-      "win-build.js",
+      "app-build.js",
       "test/**",
       "e2e/*.js",
       "biome.json",

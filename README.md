@@ -4,9 +4,9 @@
 [![Release](https://img.shields.io/github/v/release/yuta-yoshinaga/electron_reversi4color)](https://github.com/yuta-yoshinaga/electron_reversi4color/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-黒・白・青・赤の 4 色で競うリバーシです。ブラウザか、Electron で作った Windows アプリで遊べます。サーバーは使わず、ルールの判定も CPU の思考も手元で行います。
+黒・白・青・赤の 4 色で競うリバーシです。ブラウザか、Electron で作った Windows・Mac・Linux のアプリで遊べます。サーバーは使わず、ルールの判定も CPU の思考も手元で行います。
 
-**[ブラウザで遊ぶ](https://yuta-yoshinaga.github.io/electron_reversi4color/)** ／ **[Windows アプリをダウンロードする](https://github.com/yuta-yoshinaga/electron_reversi4color/releases/latest)**
+**[ブラウザで遊ぶ](https://yuta-yoshinaga.github.io/electron_reversi4color/)** ／ **[アプリをダウンロードする](https://github.com/yuta-yoshinaga/electron_reversi4color/releases/latest)**（Windows・Mac・Linux）
 
 <img src=".github/images/board.png" alt="対局中の画面" width="480">
 
@@ -30,17 +30,48 @@
 
 最も多い色が 2 色以上なら引き分けです。ただし CPU との対戦で、自分がその中にいなければ負けです。
 
-## Windows アプリ
+## アプリの入れ方
 
-[最新リリース](https://github.com/yuta-yoshinaga/electron_reversi4color/releases/latest)から `Reversi4Color-Setup-x.y.z.exe` をダウンロードして実行します。64 ビット版の Windows 10 以降が必要です。管理者権限は要りません。
+[最新リリース](https://github.com/yuta-yoshinaga/electron_reversi4color/releases/latest)から、使っているパソコンに合うファイルをダウンロードします。`x.y.z` は版の番号です。
+
+| パソコン | ファイル | 必要なもの |
+|---|---|---|
+| Windows | `Reversi4Color-Setup-x.y.z.exe` | 64 ビット版の Windows 10 以降 |
+| Mac（Apple シリコン） | `Reversi4Color-x.y.z-mac-arm64.dmg` | macOS 13 以降 |
+| Mac（Intel） | `Reversi4Color-x.y.z-mac-x64.dmg` | macOS 13 以降 |
+| Linux | `reversi4color_x.y.z_amd64.deb` | 64 ビット版（x86）の Ubuntu 22.04 以降か Debian 12 以降 |
+
+### Windows
+
+ダウンロードしたファイルを実行します。管理者権限は要りません。
 
 署名がないため「Windows によって PC が保護されました」と表示されることがあります。その場合は「詳細情報」から「実行」を選んでください。
 
 アンインストールは、Windows の設定の「アプリ」から行えます。以前の MSI 形式のインストーラーで入れた場合は、新しいものを入れる前にそれをアンインストールしてください。
 
+### Mac
+
+ダウンロードしたファイルを開き、Reversi4Color を Applications フォルダーへドラッグします。
+
+Apple に登録した開発者の署名がないため、最初に開くときに macOS に止められます。一度開こうとしたあと、「システム設定」の「プライバシーとセキュリティ」を開き、下の方にある「このまま開く」を選んでください。
+
+アンインストールは、アプリをゴミ箱に入れるだけです。
+
+### Linux
+
+```sh
+sudo apt install ./reversi4color_x.y.z_amd64.deb
+```
+
+アプリの一覧か、`reversi4color` コマンドで起動します。アンインストールは `sudo apt remove reversi4color` です。
+
 ## データの保存と通信
 
-対局、設定、戦績は、ブラウザまたはアプリの中だけに保存し、どこにも送りません。Windows アプリのデータは `%APPDATA%\Reversi4Color` にあり、アンインストールしても残ります。
+対局、設定、戦績は、ブラウザまたはアプリの中だけに保存し、どこにも送りません。アプリのデータは次の場所にあり、アンインストールしても残ります。
+
+- Windows: `%APPDATA%\Reversi4Color`
+- Mac: `~/Library/Application Support/Reversi4Color`
+- Linux: `~/.config/Reversi4Color`
 
 Web フォントを使うテーマを選んでいる間は、フォントを Google Fonts から読み込みます。
 
@@ -65,7 +96,7 @@ npm start
 | `docs/local/engine.js` | リバーシのルール、CPU、待った、対局の保存 |
 | `docs/main.js` | Electron のウィンドウ |
 | `docs/` のほかのファイル | 画面（HTML、CSS、jQuery）。[reversigo](https://github.com/yuta-yoshinaga/reversigo) と共通で、直すときは reversigo 側を直します |
-| `installer/` | Windows のインストーラー |
+| `app-build.js`、`installer/` | Windows・Mac・Linux 用の配布物の作成 |
 | `test/`、`e2e/` | テスト。`e2e/` は本物のブラウザと Electron で対局します |
 
 「やや強い」と「強い」の CPU は、乱数で最後まで打つ試し打ちを繰り返し、勝率の高い手を選びます。
@@ -81,7 +112,7 @@ npm start
 
 ほかのコマンドと開発の決まりは [CLAUDE.md](CLAUDE.md) にあります。変更は `develop` 向けの Pull Request で送ってください。
 
-`master` にマージすると、[公開サイト](https://yuta-yoshinaga.github.io/electron_reversi4color/)に反映され、インストーラー付きの [Release](https://github.com/yuta-yoshinaga/electron_reversi4color/releases) も作られます。
+`master` にマージすると、[公開サイト](https://yuta-yoshinaga.github.io/electron_reversi4color/)に反映され、各 OS のアプリを添付した [Release](https://github.com/yuta-yoshinaga/electron_reversi4color/releases) も作られます。
 
 ## ほかの版
 
