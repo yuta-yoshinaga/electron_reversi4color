@@ -1,1 +1,0 @@
-npx electron-packager docs Reversi4Color --platform=win32 --arch=x64 --overwrite --no-asar
