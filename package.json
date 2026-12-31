@@ -1,0 +1,15 @@
+{
+  "name": "electron-reversi4color-tools",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'",
+    "lint": "biome lint --error-on-warnings",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='docs/js/*.js' --test-coverage-exclude='docs/js/*.min.js' --test-coverage-lines=80 --test-coverage-branches=80 'test/**/*.test.js'"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@electron/packager": "20.3.1",
+    "jsdom": "31.3.0"
+  }
+}

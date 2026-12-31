@@ -236,12 +236,14 @@ var ReversiPlay = (function () {
             setTimeout(function () {
                 // *** ゲーム終了メッセージ *** //
                 var tmpMsg1, tmpMsg2, msgStr;
-                var blk, whi, blu, red, playCol, maxCol;
+                var blk, whi, blu, red, playCol, maxCol, maxCnt;
                 blk = _this.mReversi.getBetCnt(REVERSI_STS_BLACK);
                 whi = _this.mReversi.getBetCnt(REVERSI_STS_WHITE);
                 blu = _this.mReversi.getBetCnt(REVERSI_STS_BLUE);
                 red = _this.mReversi.getBetCnt(REVERSI_STS_RED);
                 maxCol = Math.max(blk, whi, blu, red);
+                // *** 最多が同数なら引き分け。CPU戦でプレイヤーが入っていなければ負け *** //
+                maxCnt = (blk == maxCol ? 1 : 0) + (whi == maxCol ? 1 : 0) + (blu == maxCol ? 1 : 0) + (red == maxCol ? 1 : 0);
                 if (_this.mCurColor == REVERSI_STS_BLACK)
                     playCol = blk;
                 else if (_this.mCurColor == REVERSI_STS_WHITE)
@@ -252,7 +254,7 @@ var ReversiPlay = (function () {
                     playCol = red;
                 tmpMsg1 = 'プレイヤー1 = ' + String(blk) + ' プレイヤー2 = ' + String(whi) + ' プレイヤー3 = ' + String(blu) + ' プレイヤー4 = ' + String(red);
                 if (_this.mSetting.mMode == DEF_MODE_ONE) {
-                    if (maxCol == blk && maxCol == whi && maxCol == blu && maxCol == red) {
+                    if (maxCnt > 1 && maxCol == playCol) {
                         tmpMsg2 = '引き分けです。';
                     }
                     else if (maxCol == playCol) {
@@ -263,7 +265,7 @@ var ReversiPlay = (function () {
                     }
                 }
                 else {
-                    if (maxCol == blk && maxCol == whi && maxCol == blu && maxCol == red) {
+                    if (maxCnt > 1) {
                         tmpMsg2 = '引き分けです。';
                     }
                     else if (maxCol == blk) {
@@ -691,33 +693,36 @@ var ReversiPlay = (function () {
         if (this.mSetting.mMode == DEF_MODE_TWO)
             this.mCurColor = REVERSI_STS_BLACK;
         this.mReversi.setMasuCnt(this.mSetting.mMasuCnt); // マスの数設定
-        this.mReversi.reset();
-        if (this.mSetting.mMode == DEF_MODE_ONE) {
-            if (this.mCurColor != REVERSI_STS_BLACK) {
-                var tmpCol, pCnt, nxCol;
-                var pInfo;
-                tmpCol = REVERSI_STS_BLACK;
-                for (;;) {
-                    pCnt = this.mReversi.getPointCnt(tmpCol);
-                    if (pCnt != 0)
-                        pInfo = this.mReversi.getPoint(tmpCol, Math.floor(Math.random() * pCnt));
-                    else
-                        pInfo = null;
-                    if (pInfo != null) {
-                        this.mReversi.setMasuSts(tmpCol, pInfo.y, pInfo.x);
-                        if (this.mSetting.mType == DEF_TYPE_HARD)
-                            this.mReversi.AnalysisReversi(this.mPassEnaB, this.mPassEnaW, this.mPassEnaL, this.mPassEnaR);
-                    }
-                    nxCol = this.getNextCol(tmpCol);
-                    if (nxCol == this.mCurColor) {
-                        break;
-                    }
-                    else {
-                        tmpCol = nxCol;
+        // *** CPUの初手だけで人間の置ける場所がなくなったら、初手を選び直す *** //
+        do {
+            this.mReversi.reset();
+            if (this.mSetting.mMode == DEF_MODE_ONE) {
+                if (this.mCurColor != REVERSI_STS_BLACK) {
+                    var tmpCol, pCnt, nxCol;
+                    var pInfo;
+                    tmpCol = REVERSI_STS_BLACK;
+                    for (;;) {
+                        pCnt = this.mReversi.getPointCnt(tmpCol);
+                        if (pCnt != 0)
+                            pInfo = this.mReversi.getPoint(tmpCol, Math.floor(Math.random() * pCnt));
+                        else
+                            pInfo = null;
+                        if (pInfo != null) {
+                            this.mReversi.setMasuSts(tmpCol, pInfo.y, pInfo.x);
+                            if (this.mSetting.mType == DEF_TYPE_HARD)
+                                this.mReversi.AnalysisReversi(this.mPassEnaB, this.mPassEnaW, this.mPassEnaL, this.mPassEnaR);
+                        }
+                        nxCol = this.getNextCol(tmpCol);
+                        if (nxCol == this.mCurColor) {
+                            break;
+                        }
+                        else {
+                            tmpCol = nxCol;
+                        }
                     }
                 }
             }
-        }
+        } while (this.mSetting.mMode == DEF_MODE_ONE && this.mCurColor != REVERSI_STS_BLACK && this.mReversi.getColorEna(this.mCurColor) != 0);
         this.mPlayLock = 1;
         this.mGameEndSts = 0;
         this.drawUpdateForcibly(this.mSetting.mAssist);
