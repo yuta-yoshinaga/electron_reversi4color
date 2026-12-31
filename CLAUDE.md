@@ -43,6 +43,8 @@ Use Conventional Commits. Commit, push, and merge only with the user's explicit 
 
 ## Updates
 
+`renovate.json` proposes updates against `develop` on Mondays, Asia/Tokyo, seven days after a release, and never merges them automatically.
+
 Shared hooks are copied from `go_trumpcards`. Fix them in `go_trumpcards`, then update this repository with `scripts/shared-hooks.sh sync <SHA>`.
 
 ## Hooks and skill routing
@@ -53,7 +55,7 @@ The other hooks are copies of the versions in `go_trumpcards`, listed in `.claud
 
 Hooks run before a command is approved, so start Python with `-I`, and in another repository do not run git commands that read the work tree (`status`, `diff`, `ls-files`): they start the program in its `core.fsmonitor`.
 
-Use the `land-pr` skill to check whether a pull request is ready, the `mutation-proof` skill to show a test catches a regression, and the `vacuous-test-hunter` agent to review test assertions. JavaScript rules are in `.claude/rules/javascript.md`.
+Use the `land-pr` skill to check whether a pull request is ready, the `mutation-proof` skill to show a test catches a regression, and the `vacuous-test-hunter` agent to review test assertions. JavaScript rules are in `.claude/rules/javascript.md`. When a job of `ci.yml` is renamed, change its name in `merge-gate.sh` and `skill-scripts.test.sh` too.
 
 ## Known debt
 

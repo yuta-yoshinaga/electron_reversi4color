@@ -48,6 +48,7 @@ function load(ext, seed = 1) {
 function playGame(ext, settings, { seed = 7, onTurn = () => {} } = {}) {
   const { context, runTimers } = load(ext, seed);
   const setting = Object.assign(vm.runInContext('new ReversiSetting()', context), settings);
+  if (![1, 2, 3, 4].includes(setting.mPlayer)) throw new Error('mPlayer must be 1 to 4');
   const play = vm.runInContext('new ReversiPlay()', context);
   const events = [];
   for (const name of ['viewMsgDlgFunc', 'drawSingleFunc', 'curColMsgFunc', 'curStsMsgFunc']) {
