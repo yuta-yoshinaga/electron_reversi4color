@@ -27,3 +27,5 @@ If any gate condition fails, stop and report it.
 Merge only when the user has explicitly instructed you to merge this PR in the current session. Without that instruction, report the gate result and stop. The gate script itself never merges.
 
 A merge to `master` publishes the GitHub Pages site from `/docs`. Confirm that separately when reviewing a proposed merge.
+
+A merge to `master` also creates a GitHub Release.

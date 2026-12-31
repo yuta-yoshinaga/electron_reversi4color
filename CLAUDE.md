@@ -17,7 +17,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 - `npm run lint` runs Biome.
 - `bash scripts/shared-hooks.sh check` verifies shared hooks (requires network access).
 - Run all hook tests in parallel: `ls .claude/hooks/*.test.sh .claude/hooks/lib/*.test.sh .agents/hooks/*.test.sh | xargs -P 8 -I{} sh -c 'bash {} >/dev/null 2>&1 || echo "FAIL {}"'`.
-- Electron packaging uses `electron-packager` installed separately, with Electron 1.4.15: `electron-packager docs Reversi4Color --platform=linux --arch=x64 --overwrite --electron-version=1.4.15` (also in `linux-build.bat`), `electron-packager docs Reversi4Color --platform=darwin --arch=x64 --overwrite --electron-version=1.4.15` (also in `mac-build.bat`), and `electron-packager docs Reversi4Color --platform=win32 --arch=x64 --overwrite --electron-version=1.4.15` (also in `win-build.bat`). `gulp create_windows_installer` then builds the Windows installer; it needs `gulp` and `electron-windows-installer`, which this repository does not install.
+- After `npm ci`, `node win-build.js` builds the Windows app with Electron 1.4.15. The `electron-packager` commands in `linux-build.bat`, `mac-build.bat`, and `win-build.bat` work when prefixed with `npx`, using the root `@electron/packager` devDependency. `gulp create_windows_installer` then builds the Windows installer; it needs `gulp` and `electron-windows-installer`, which this repository does not install.
 
 ## Architecture
 
@@ -39,7 +39,7 @@ Use the Node.js version in `.node-version`. Hooks also require `jq` and `python3
 
 ## Git workflow
 
-Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site.
+Use Conventional Commits. Commit, push, and merge only with the user's explicit instruction in that session. PRs target `develop`; merging to `master` publishes the Pages site. A push to `master` runs `release-tag.yml`, which creates the next tag and GitHub Release.
 
 ## Updates
 
@@ -59,4 +59,4 @@ Use the `land-pr` skill to check whether a pull request is ready, the `mutation-
 
 ## Known debt
 
-`win-build.js` reads nonexistent `./src/package.json` and does not work; it is outside Biome's scope. Electron 1.4.15 and jQuery 1.12.4 are old. `deploy.yml` is an old workflow that creates a tag and release after a PR merges to `master`; it uses `actions/checkout@v2`, `actions/create-release@v1`, and `::set-output`. Its last release was 1.0.3 in 2021; fix it in a separate PR. Biome rules are disabled for existing code in `docs/**` and `gulpfile.js`.
+Electron 1.4.15 and jQuery 1.12.4 are old. Biome rules are disabled for existing code in `docs/**` and `gulpfile.js`.

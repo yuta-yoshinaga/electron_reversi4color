@@ -8,6 +8,7 @@
     "coverage": "node --test --experimental-test-coverage --test-coverage-include='docs/js/*.js' --test-coverage-exclude='docs/js/*.min.js' --test-coverage-lines=80 --test-coverage-branches=80 'test/**/*.test.js'"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12"
+    "@biomejs/biome": "2.6.12",
+    "@electron/packager": "20.3.1"
   }
 }

@@ -6,6 +6,7 @@
       "docs/js/*.js",
       "docs/main.js",
       "gulpfile.js",
+      "win-build.js",
       "test/**",
       "biome.json",
       "package.json",
