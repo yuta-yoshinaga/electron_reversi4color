@@ -1,3 +1,8 @@
+; Only tests use "no": on a CI machine, closing another program can freeze the machine.
+#ifndef CloseApps
+  #define CloseApps "yes"
+#endif
+
 #ifndef AppVersion
   #error AppVersion must be supplied with /DAppVersion
 #endif
@@ -18,6 +23,7 @@ DefaultDirName={autopf}\Reversi4Color
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
+CloseApplications={#CloseApps}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 SetupIconFile=..\docs\local\icon.ico
