@@ -49,13 +49,13 @@ The workflow Shared Page Update looks for a new release of reversigo on Mondays 
 
 `renovate.json` proposes updates against `develop` on Mondays, Asia/Tokyo, seven days after a release, and never merges them automatically.
 
-Shared hooks are copied from `go_trumpcards`. Fix them in `go_trumpcards`, then update this repository with `scripts/shared-hooks.sh sync <SHA>`.
+Shared hooks are copied from `repo-standards`. Fix them in `repo-standards`, then update this repository with `scripts/shared-hooks.sh sync <SHA>`.
 
 ## Hooks and skill routing
 
 Hooks in `.claude/hooks/`: `bulk-add-guard`, `git-restore-guard`, `proc-kill-guard`, `unquoted-heredoc-backtick-guard`, `worktree-branch-guard`, `commit-sanity`, and `npm-gate`. `npm-gate` runs lint and tests in parallel on a commit that includes JavaScript, HTML or tool settings, and checks for conflict markers in a one-line `git add && git commit` command. It needs `node_modules/`: run `npm ci` first. `npm-gate` is specific to this repository.
 
-The other hooks are copies of the versions in `go_trumpcards`, listed in `.claude/hooks/shared-hooks.manifest`; CI checks the copies. `.agents/hooks/git-safety-guard` and `git-restore-guard` share the shell parser `.claude/hooks/lib/shell_segments.py`.
+The other hooks are copies of the versions in `repo-standards`, listed in `.claude/hooks/shared-hooks.manifest`; CI checks the copies. `.agents/hooks/git-safety-guard` and `git-restore-guard` share the shell parser `.claude/hooks/lib/shell_segments.py`.
 
 Hooks run before a command is approved, so start Python with `-I`, and in another repository do not run git commands that read the work tree (`status`, `diff`, `ls-files`): they start the program in its `core.fsmonitor`.
 
