@@ -131,6 +131,16 @@ npm start
 
 `master` にマージすると、[公開サイト](https://yuta-yoshinaga.github.io/electron_reversi4color/)に反映され、各 OS のアプリを添付した [Release](https://github.com/yuta-yoshinaga/electron_reversi4color/releases) も作られます。
 
+## コントリビューション
+
+コントリビューション歓迎です！手順は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
+1. Fork する
+2. `develop` からブランチを作る (`git switch -c feat/amazing-feature`)
+3. コミットする (`git commit -m 'feat: add amazing feature'`)
+4. push する (`git push origin feat/amazing-feature`)
+5. `develop` へ Pull Request を送る
+
 ## ライセンス
 
 [MIT](LICENSE)
